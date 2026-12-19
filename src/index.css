@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: "Caveat", cursive;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #110F0D;
+  --color-obsidian-soft: #1B1815;
+  --color-paper: #F2E9DD;
+  --color-paper-shade: #E5D9C9;
+  --color-rosewood: #B85A52;
+  --color-gold: #D8C3A5;
+  --color-ink-light: #EFE7DC;
+  --color-ink-muted: #A89C8E;
+  --color-ink-paper: #231E1A;
+  --color-ink-paper-muted: #6E6358;
+}
+
+@layer base {
+  html {
+    background-color: #110F0D;
+    color: #EFE7DC;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #110F0D;
+    color: #EFE7DC;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Editorial CSS 3D helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Subtle vintage ruled stationery lines */
+.stationery-ruled {
+  background-color: #F2E9DD;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    rgba(110, 99, 88, 0.13) 31px,
+    rgba(110, 99, 88, 0.13) 32px
+  );
+}
+
+/* Subtle shimmer for lazy-loading film frames */
+@keyframes film-shimmer {
+  0% {
+    background-position: -150% 0;
+  }
+  100% {
+    background-position: 150% 0;
+  }
+}
+
+.film-shimmer {
+  background-color: #1B1815;
+  background-image: linear-gradient(
+    90deg,
+    #1B1815 0%,
+    #25211D 45%,
+    #1B1815 90%
+  );
+  background-size: 200% 100%;
+  animation: film-shimmer 2.1s ease-in-out infinite;
+}
+
+/* Cassette tape reel slow rotation */
+@keyframes reel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-reel-spin {
+  animation: reel-spin 5.4s linear infinite;
+}
+
+.animate-reel-paused {
+  animation: reel-spin 5.4s linear infinite;
+  animation-play-state: paused;
+}
+
+/* Subtle breathing Ken Burns motion for Hero frame */
+@keyframes hero-ken-burns {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-ken-burns {
+  animation: hero-ken-burns 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ken-burns,
+  .animate-reel-spin,
+  .film-shimmer {
+    animation: none !important;
+  }
+}
